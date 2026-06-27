@@ -1,0 +1,12 @@
+{
+  // Cloudflare Worker — Dijital İkiz PWA (Static Assets)
+  // Deploy: `npx wrangler login` ardından `npx wrangler deploy`
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "dijital-ikiz",
+  "compatibility_date": "2025-06-01",
+  // ./web klasörü doğrudan Worker üzerinden statik olarak sunulur.
+  "assets": {
+    "directory": "./web",
+    "not_found_handling": "single-page-application"
+  }
+}

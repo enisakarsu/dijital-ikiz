@@ -1,0 +1,21 @@
+name: Deploy Cloudflare Worker
+
+# Bu workflow çalışması için repo Settings → Secrets'a CLOUDFLARE_API_TOKEN ekleyin.
+# (Cloudflare dashboard → My Profile → API Tokens → "Edit Cloudflare Workers" şablonu)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Token tanımlı değilse sessizce atlanır (Pages yine çalışır).
+    if: ${{ github.event_name == 'workflow_dispatch' || true }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

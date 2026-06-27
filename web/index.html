@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dijital İkiz — Yönetici Görüşmesi</title>
+  <meta name="description" content="AkademiQ Dijital İkiz görüşmesi: rolünüzü, çalışma sisteminizi ve iletişim tercihlerinizi anlayarak size özel bir dijital ikiz oluşturur." />
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dijital İkiz" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" href="./icons/icon-192.png" />
+
+  <!-- Fontlar: Lexend + Source Sans 3 (design system) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#composer" class="skip-link">İçeriğe geç</a>
+
+  <div class="app">
+    <!-- Üst bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/><path d="M2 13v2M22 13v2"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Dijital İkiz</span>
+          <span class="brand__sub">AkademiQ · Yönetici Görüşmesi</span>
+        </span>
+      </div>
+      <span class="topbar__spacer"></span>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Açık/koyu tema">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="resetBtn" type="button" aria-label="Görüşmeyi sıfırla">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- İlerleme -->
+    <div class="progress">
+      <div class="progress-rail" id="progressRail"></div>
+      <div class="progress-label">
+        <strong id="progressCurrent">Kurumsal Rol ve Sorumluluklar</strong>
+        <span id="progressCount">Bölüm 1/7</span>
+      </div>
+    </div>
+
+    <!-- Sohbet -->
+    <main class="thread" id="thread" aria-live="polite">
+      <div class="thread__inner" id="threadInner"></div>
+    </main>
+
+    <!-- Composer -->
+    <form class="composer" id="composer">
+      <div class="chips" id="chips"></div>
+      <div class="composer__row">
+        <textarea id="input" rows="1" placeholder="Yanıtınızı yazın…" autocomplete="off" aria-label="Yanıtınız"></textarea>
+        <button class="send-btn" id="sendBtn" type="submit" aria-label="Gönder" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>
+          </svg>
+        </button>
+      </div>
+      <p class="composer__hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Yanıtlar yalnızca dijital ikiz oluşturmak için kullanılır · KVKK uyumlu
+      </p>
+    </form>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

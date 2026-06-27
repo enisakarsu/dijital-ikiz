@@ -1,0 +1,21 @@
+# Bağımlılıklar
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Cloudflare Worker (aşama 2)
+.wrangler/
+.dev.vars
+.env
+
+# OS / editör
+.DS_Store
+Thumbs.db
+*.log
+
+# Yerel önizleme
+/tmp/
+
+# İç metodoloji belgeleri public repoya dahil edilmez
+docs/*.pdf
